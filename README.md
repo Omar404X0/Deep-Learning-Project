@@ -2,31 +2,47 @@
 
 <img src="assets/banner.svg" alt="CarDD Clean" width="100%"/>
 
-<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1200&color=38BDF8&center=true&vCenter=true&width=700&lines=Detect+dents+and+scratches+on+cars;4%2C000+images+%C2%B7+6+damage+classes;COCO+format+%C2%B7+ready+for+YOLO+%26+Mask+R-CNN;Verified+and+reproducible+cleaning+script" alt="Typing animation"/></a>
+<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1200&color=38BDF8&center=true&vCenter=true&width=760&lines=Detect+dents%2C+scratches+and+cracks+on+cars;4%2C000+images+%C2%B7+6+damage+classes;COCO+format+%C2%B7+ready+for+YOLO+%26+Mask+R-CNN;Verified+and+reproducible+cleaning+script" alt="Typing animation"/></a>
 
 <br/>
 
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Format](https://img.shields.io/badge/Format-COCO-orange?style=for-the-badge)
-![Images](https://img.shields.io/badge/Images-4%2C000-38bdf8?style=for-the-badge)
-![Classes](https://img.shields.io/badge/Classes-6-a78bfa?style=for-the-badge)
-![Status](https://img.shields.io/badge/Data-Verified-22c55e?style=for-the-badge)
+![Format](https://img.shields.io/badge/Format-COCO-f97316?style=for-the-badge)
+![Tasks](https://img.shields.io/badge/Tasks-Detection%20%2B%20Segmentation-8b5cf6?style=for-the-badge)
+![Data](https://img.shields.io/badge/Data-Verified-22c55e?style=for-the-badge)
+![Made with](https://img.shields.io/badge/Made%20with-Pillow-ec4899?style=for-the-badge)
+
+<br/>
+
+**[Overview](#-overview) · [Dataset](#-dataset-at-a-glance) · [Cleaning](#-how-the-cleaning-works) · [Quick start](#-quick-start) · [Usage](#-using-the-clean-annotations) · [License](#%EF%B8%8F-license-and-credits)**
 
 </div>
 
----
+<img src="assets/divider.svg" width="100%" alt=""/>
 
-## ✨ What is this?
+## ✨ Overview
 
-A cleaned and verified copy of the **[CarDD](https://cardd-ustc.github.io)** car damage dataset (COCO format), plus a small script that checks the data and rebuilds the clean annotation files.
+A cleaned and verified copy of the **[CarDD](https://cardd-ustc.github.io)** car damage dataset in COCO format, plus a small script that checks the data and rebuilds the clean annotation files.
 
-Each image comes with **bounding boxes** and **segmentation masks** for every damage instance, so it works for both **object detection** and **instance segmentation**.
+Every image comes with **bounding boxes** and **segmentation masks** for each damage instance, so the same data works for **object detection** and **instance segmentation**.
 
-> 🔒 The original files are **never modified**. Clean annotations are written to a separate folder.
+> 🔒 The original files are **never modified**. The clean annotations are written to a separate folder.
 
----
+<div align="center">
+
+<img src="assets/stats.svg" alt="Dataset statistics" width="100%"/>
+
+</div>
+
+<img src="assets/divider.svg" width="100%" alt=""/>
 
 ## 📊 Dataset at a glance
+
+<div align="center">
+
+<img src="assets/splits.svg" alt="Train, val and test split" width="85%"/>
+
+</div>
 
 | Split | Images | Annotations |
 |:-----:|:------:|:-----------:|
@@ -43,35 +59,28 @@ Each image comes with **bounding boxes** and **segmentation masks** for every da
 
 </div>
 
-| Class | Instances |
-|:--|--:|
-| 🔵 scratch | 3,595 |
-| 🩷 dent | 2,543 |
-| 🟢 crack | 898 |
-| 🟡 lamp broken | 704 |
-| 🟣 glass shatter | 681 |
-| 🔴 tire flat | 319 |
-
 > ⚠️ **Classes are imbalanced.** `scratch` has about 11× more instances than `tire flat`. Keep this in mind when training and evaluating.
 
----
+<img src="assets/divider.svg" width="100%" alt=""/>
 
 ## 🧹 How the cleaning works
 
-```mermaid
-flowchart LR
-    A[📁 Raw CarDD_COCO] --> B[🖼️ Open every image]
-    B --> C[📐 Check boxes and polygons]
-    C --> D[🗑️ Drop invalid items]
-    D --> E[(✅ clean_annotations/*.json)]
-```
+<div align="center">
+
+<img src="assets/pipeline.svg" alt="Cleaning pipeline" width="100%"/>
+
+</div>
 
 `clean.py` goes through each split (train, val, test) and:
 
 1. **Keeps only images** that exist and open correctly.
-2. **Keeps only annotations** that are valid: box is not tiny, not outside the image, and the polygon has at least 3 points.
+2. **Keeps only annotations** that are valid: the box is not tiny, not outside the image, and the polygon has at least 3 points.
 3. **Drops images** left without any annotation.
 4. **Saves** the result to `clean_annotations/`.
+
+<table>
+<tr>
+<td width="50%" valign="top">
 
 ### ✅ Checks that passed
 
@@ -82,20 +91,33 @@ flowchart LR
 
 > On this release the script removed nothing: the clean output matches the original counts exactly.
 
+</td>
+<td width="50%" valign="top">
+
 ### ❌ Not checked
 
-- Near-duplicate images (same photo resized or cropped)
-- Whether each label is correct (for example a `dent` labeled as `scratch`). That needs a manual review.
+- [ ] Near-duplicate images (same photo resized or cropped)
+- [ ] Whether each label is correct (for example a `dent` labeled as `scratch`). That needs a manual review.
 
----
+> This is a **structural** check. It does not replace a visual review of the labels.
+
+</td>
+</tr>
+</table>
+
+<img src="assets/divider.svg" width="100%" alt=""/>
 
 ## 🗂️ Project structure
 
 ```text
 .
-├── assets/
+├── assets/                    # README images
 │   ├── banner.svg
-│   └── classes.svg
+│   ├── divider.svg
+│   ├── stats.svg
+│   ├── splits.svg
+│   ├── classes.svg
+│   └── pipeline.svg
 ├── data/                      # not tracked by git (see .gitignore)
 │   └── CarDD_COCO/
 │       ├── train2017/
@@ -112,7 +134,7 @@ flowchart LR
 └── README.md
 ```
 
----
+<img src="assets/divider.svg" width="100%" alt=""/>
 
 ## 🚀 Quick start
 
@@ -124,9 +146,9 @@ cd <your-repo>
 pip install -r requirements.txt
 ```
 
-**2. Download the dataset** from the [official page](https://cardd-ustc.github.io) and extract it so that you have `data/CarDD_COCO/`.
+**2. Download the dataset** from the [official page](https://cardd-ustc.github.io) and extract it so you have `data/CarDD_COCO/`.
 
-**3. Set the path** in `clean.py`:
+**3. Set the path** at the top of `clean.py`:
 
 ```python
 ROOT = r"data/CarDD_COCO"
@@ -144,9 +166,10 @@ Expected output:
 train: 2816 images | 6211 annotations
 val: 810 images | 1744 annotations
 test: 374 images | 785 annotations
+Done: data/CarDD_COCO/clean_annotations
 ```
 
----
+<img src="assets/divider.svg" width="100%" alt=""/>
 
 ## 🔍 Using the clean annotations
 
@@ -178,12 +201,26 @@ In short: the images are the questions, and the annotations are the answers that
 
 </details>
 
----
+<details>
+<summary><b>💡 What can you build with it?</b></summary>
+
+<br/>
+
+| Task | How |
+|:--|:--|
+| **Damage detection** | Train YOLO or Faster R-CNN on the boxes |
+| **Instance segmentation** | Train YOLOv8-seg or Mask R-CNN on the masks |
+| **Severity estimate** (idea) | Compare the mask area to the image or car area and set your own thresholds |
+
+</details>
+
+<img src="assets/divider.svg" width="100%" alt=""/>
 
 ## ⚖️ License and credits
 
 - The dataset belongs to its authors. The images come from Flickr and Shutterstock, and the official download requires accepting their terms. **Check the official terms before redistributing the images.**
 - This repo does **not** include the images, only the cleaning code and documentation.
+- `image_info.xlsx` is an extra metadata file shipped with the original release. The cleaning script does not use it.
 
 **Please cite the original paper:**
 
@@ -200,10 +237,10 @@ In short: the images are the questions, and the annotations are the answers that
 }
 ```
 
----
-
 <div align="center">
 
 If this helped you, leave a ⭐
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=120&section=footer" width="100%" alt=""/>
 
 </div>
